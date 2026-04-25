@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jastip CS - Spesialis Kuliner Binjai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')" style="cursor:pointer">
+      <span class="logo-icon">🍜</span>
+      <span class="logo-text">Jastip<strong>CS</strong></span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link active" id="link-home" onclick="showPage('home')">Beranda</a>
+      <a href="#" class="nav-link" id="link-products" onclick="showPage('products')">Produk</a>
+    </div>
+    <div class="nav-cart" onclick="openCart()">
+      <span>🛒</span> Keranjang (<span id="cart-count">0</span>)
+    </div>
+  </div>
+</nav>
+
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb orb1"></div>
+      <div class="hero-orb orb2"></div>
+      <div class="hero-orb orb3"></div>
+      <div class="hero-dots"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">🌟 Kuliner Terbaik Binjai & Sekitarnya</div>
+      <h1 class="hero-title">Cita Rasa<br /><em>Autentik</em><br />Kota Binjai</h1>
+      <p class="hero-subtitle">Nikmati kemudahan memesan kuliner legendaris Binjai langsung ke rumah Anda.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('products')">Pesan Sekarang</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="page-products" class="page">
+  <div class="products-header">
+    <div class="products-header-inner">
+      <h1 class="products-title">Menu Jastip</h1>
+      <p class="products-sub">Klik produk untuk melihat detail dan memesan</p>
+    </div>
+  </div>
+  <div class="products-container">
+    <div class="products-grid" id="products-grid">
+      </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="cart-overlay" onclick="closeCart()">
+  <div class="modal" onclick="event.stopPropagation()" style="max-width: 450px;">
+    <div style="padding: 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+      <h2 style="margin:0; font-family: 'Playfair Display'; color: #4a3728;">🛒 Keranjang Anda</h2>
+      <button onclick="closeCart()" style="background:none; border:none; font-size:1.2rem; cursor:pointer;">✕</button>
+    </div>
+    
+    <div id="cart-items-list" style="padding: 20px; max-height: 300px; overflow-y: auto;">
+      </div>
+
+    <div style="padding: 0 20px 20px 20px;">
+      <label style="font-weight: bold; font-size: 0.9rem; color: #666; display: block; margin-bottom: 8px;">Metode Pembayaran (M-Banking):</label>
+      <select id="payment-method" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd;">
+        <option value="M-Banking BCA">M-Banking BCA</option>
+        <option value="M-Banking Mandiri">M-Banking Mandiri</option>
+        <option value="M-Banking BRI">M-Banking BRI</option>
+        <option value="M-Banking BNI">M-Banking BNI</option>
+      </select>
+    </div>
+
+    <div style="padding: 20px; border-top: 1px solid #eee; background: #fdfbf9;">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: bold; font-size: 1.2rem;">
+        <span>Total:</span>
+        <span id="cart-total-price" style="color: #e67e22;">Rp 0</span>
+      </div>
+      <button onclick="sendOrderToWA()" style="width: 100%; padding: 15px; background: #25D366; color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer;">
+        Kirim Pesanan ke WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="App.js"></script>
+</body>
+</html>
